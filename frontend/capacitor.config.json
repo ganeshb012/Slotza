@@ -1,0 +1,16 @@
+{
+  "appId": "com.slotza.app",
+  "appName": "Slotza",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "plugins": {
+    "StatusBar": {
+      "style": "LIGHT",
+      "backgroundColor": "#16A34A"
+    }
+  }
+}
