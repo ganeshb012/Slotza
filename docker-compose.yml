@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - SLOTZA_DATABASE_URL=sqlite:///./slotza.db
+      - SLOTZA_OTP_PROVIDER=demo
+      - SLOTZA_DEMO_OTP=142536
+      - SLOTZA_LLM_PROVIDER=none
+    volumes:
+      - slotza_uploads:/app/uploads
+
+  web:
+    build: ./flutter_app
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  slotza_uploads:
